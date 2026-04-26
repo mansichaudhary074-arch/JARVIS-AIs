@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Jarvis Start</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Jarvis</h1>
+
+<button onclick="startListening()">🎤 Start Speaking</button>
+
+
+<p id="output">...</p>
+
+<script>
+function startListening() {
+    console.log("Button clicked");
+
+    const output = document.getElementById("output");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        output.innerText = "Speech Recognition not supported";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+
+    recognition.start();
+    output.innerText = "Listening...";
+
+    recognition.onresult = function(event) {
+        const text = event.results[0][0].transcript;
+
+        output.innerText = "You said: " + text;
+
+        console.log("Sending:", text);
+
+        fetch('/process', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: text })
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log("Backend:", data);
+
+            let msg = new SpeechSynthesisUtterance(data.response);
+            speechSynthesis.speak(msg);
+
+            // 🌐 Open URL
+            if (data.action === "open_url") {
+                 window.open(data.url, "_blank");
+            }
+        })
+        .catch(err => console.error(err));
+    };
+
+    recognition.onerror = function(event) {
+        output.innerText = "Error: " + event.error;
+        console.error(event.error);
+    };
+}
+</script>
+
+</body>
+</html>

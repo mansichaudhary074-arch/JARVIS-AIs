@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JARVIS AI Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+    <h1>JARVIS</h1>
+    <p>AI Based Desktop Voice Assistant</p>
+    <br>
+    <br>
+    <a href="/start">Go to Jarvis</a>
+    <script>
+        document.addEventListener("click", function() {
+        let msg = new SpeechSynthesisUtterance("Hey I am Jarvis. How can I help you?");
+        window.speechSynthesis.speak(msg);
+        }, { once: true });
+    </script>
+</div>
+
+</body>
+</html>
