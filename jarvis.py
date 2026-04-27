@@ -20,6 +20,15 @@ def process_command(user_input):
             "url": f"https://www.{site}.com"
         }
 
+    elif "play" in user_input:
+        song = user_input.replace("play", "").strip()
+
+        return {
+            "response": f"Playing {song}",
+            "action": "open_url",
+            "url": f"https://www.youtube.com/results?search_query={song}+official+song"
+        }
+
     else:
         return {
             "response":"Command not recognized",
